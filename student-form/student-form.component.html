@@ -1,0 +1,62 @@
+<div class="card">
+    <div class="card-body">
+        <h3>{{isInEditMode? "Update student":"Add Student"}}</h3>
+        <form  #stdForm="ngForm"(ngSubmit)="onStudentSubmit()">
+            <div class="form-group">
+                <label for="fname">Fname</label>
+                <input
+                required
+                ngModel
+                name="fname"
+                type="text"class="form-control">
+            
+            </div>
+             <div class="form-group">
+                <label for="lname">Lname</label>
+                <input
+                required
+                ngModel
+                name="lname"
+                type="text"class="form-control">
+                </div>
+               <div class="form-group">
+                <label for="email">Email</label>
+                <input
+                required
+                ngModel
+                name="email"
+                type="text"class="form-control">
+                </div>
+                <div class="form-group">
+                <label for="contact">Contact</label>
+                <input
+                required
+                ngModel
+                name="contact"
+                type="text"class="form-control">
+                </div>
+                <div class="form-group">
+                <label for="isActive">isActive</label>
+
+            <select
+             required
+                ngModel
+                name="isActive"
+                 class="form-control">
+
+            <option [ngValue]="true">Yes</option>
+            <option [ngValue]="false">No</option>
+         </select>
+        </div>
+                <button *ngIf="!isInEditMode" mat-raised-button color="primary" class="w-100 mt-5" 
+                [disabled]="stdForm.invalid" type="submit" >Add student</button>
+                 <button
+                 (click)="onUpdate()"
+                *ngIf="isInEditMode" mat-raised-button color="warn" type="button"class="w-100 mt-5"
+                  [disabled]="stdForm.invalid">update student</button>
+
+                
+                
+        </form>
+    </div>
+</div>
